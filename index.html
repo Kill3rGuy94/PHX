@@ -467,12 +467,7 @@
     .doc-meta-line {
       font-size: 0.84rem;
       color: #6b7280;
-      margin-bottom: 14px;
-    }
-
-    .doc-intro {
-      font-size: 1rem;
-      color: #374151;
+      margin-bottom: 0;
     }
 
     .doc-step {
@@ -1120,6 +1115,7 @@ Output Language: ${language} (Write ALL text strictly in ${language}).
 Style: ${toneInstructions[state.tone]}
 
 CRITICAL RULES TO SOUND 100% HUMAN (NOT AI):
+- NO INTRO OR GREETING AT ALL. Do NOT include any opening sentence like "Hey!", "Let's walk through...", "In this guide...", or "Follow these steps...". Jump straight into Step 1.
 - NEVER use robotic AI phrases like "This guide walks through...", "Verification:", "Result:", "Navigate to the configuration workspace", "Ensure that...", "Upon completion...", or "Utilize".
 - Write like a real person talking naturally (e.g., "Once you're logged in, look at the top-right corner...", "You'll see a new menu pop up on the left", "And that's it—you're done!").
 - Keep sentences short, simple, and natural.
@@ -1132,7 +1128,6 @@ ${hintsText}
 Return ONLY valid JSON (no markdown fences) matching this structure:
 {
   "title": "${title}",
-  "intro": "1 or 2 short, friendly sentences explaining what we're doing here.",
   "steps": [
     {
       "stepNumber": 1,
@@ -1268,7 +1263,6 @@ Create exactly 1 step per uploaded screenshot (${state.images.length} steps tota
         <div class="doc-header">
           <h1 class="doc-title">${escapeHtml(guide.title)}</h1>
           ${metaLine}
-          <p class="doc-intro">${formatBold(escapeHtml(guide.intro || ""))}</p>
         </div>
         ${stepsHtml}
         ${tipsHtml}
@@ -1296,8 +1290,7 @@ Create exactly 1 step per uploaded screenshot (${state.images.length} steps tota
   .paper { max-width: 780px; margin: 0 auto; background: #fff; padding: 48px 54px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
   .doc-header { margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid #e5e7eb; }
   .doc-title { font-size: 30px; font-weight: 700; color: #111827; margin: 0 0 8px; }
-  .doc-meta-line { font-size: 13px; color: #6b7280; margin-bottom: 14px; }
-  .doc-intro { color: #374151; margin: 0; }
+  .doc-meta-line { font-size: 13px; color: #6b7280; margin-bottom: 0; }
   .doc-step { margin-bottom: 34px; page-break-inside: avoid; }
   .step-heading { font-size: 19px; font-weight: 700; color: #111827; margin: 0 0 8px; }
   .step-body p { margin: 0 0 8px; }
@@ -1332,8 +1325,6 @@ Create exactly 1 step per uploaded screenshot (${state.images.length} steps tota
       if (!state.generatedGuide) return;
       const g = state.generatedGuide;
       let md = `# ${g.title}
-
-${g.intro}
 
 `;
       g.steps.forEach((s, i) => {
