@@ -675,6 +675,7 @@
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
       z-index: 1100;
       display: none;
+      max-width: 480px;
     }
 
     .toast.show {
@@ -722,7 +723,7 @@
     <div class="header-actions">
       <button class="btn-secondary" id="openApiModalBtn" title="Configure API Key or Proxy">
         <span class="status-dot" id="apiDot"></span>
-        <span id="apiBtnLabel">API Settings</span>
+        <span id="apiBtnLabel">Connect API</span>
       </button>
       <button class="btn-secondary" id="clearAllBtn" title="Clear screenshots and reset">Clear All</button>
       <button class="btn-primary" id="generateBtn">
@@ -821,6 +822,15 @@
         <input type="password" id="apiKeyInput" placeholder="Paste AIza... key from Google AI Studio" autocomplete="off" />
       </div>
 
+      <div class="form-group">
+        <label class="section-label" for="modelSelect">Gemini Model</label>
+        <select id="modelSelect">
+          <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Recommended)</option>
+          <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+          <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+        </select>
+      </div>
+
       <div class="divider-text">— OR —</div>
 
       <div class="form-group">
@@ -840,6 +850,7 @@
   <script>
     // Optional: If you deploy a Cloudflare Worker proxy, paste ONLY its public URL here (never a secret API key)
     const DEFAULT_PROXY_URL = "";
+    const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 
     const state = {
       images: [], // { id, name, dataUrl, mimeType, base64, hint }
@@ -852,6 +863,7 @@
     const closeApiModalBtn = document.getElementById("closeApiModalBtn");
     const apiModal = document.getElementById("apiModal");
     const apiKeyInput = document.getElementById("apiKeyInput");
+    const modelSelect = document.getElementById("modelSelect");
     const proxyUrlInput = document.getElementById("proxyUrlInput");
     const saveApiBtn = document.getElementById("saveApiBtn");
     const forgetCredsBtn = document.getElementById("forgetCredsBtn");
@@ -879,13 +891,14 @@
       toast.textContent = msg;
       toast.classList.add("show");
       clearTimeout(toast._timer);
-      toast._timer = setTimeout(() => toast.classList.remove("show"), 3200);
+      toast._timer = setTimeout(() => toast.classList.remove("show"), 4500);
     }
 
     function getCredentials() {
       return {
         apiKey: (localStorage.getItem("snapguide_gemini_key") || "").trim(),
-        proxyUrl: (localStorage.getItem("snapguide_proxy_url") || DEFAULT_PROXY_URL).trim()
+        proxyUrl: (localStorage.getItem("snapguide_proxy_url") || DEFAULT_PROXY_URL).trim(),
+        model: (localStorage.getItem("snapguide_model") || DEFAULT_MODEL).trim()
       };
     }
 
@@ -907,6 +920,7 @@
     const initCreds = getCredentials();
     apiKeyInput.value = initCreds.apiKey;
     proxyUrlInput.value = initCreds.proxyUrl;
+    modelSelect.value = initCreds.model;
     updateConnectionBadge();
 
     // Modal handlers
@@ -914,6 +928,7 @@
       const creds = getCredentials();
       apiKeyInput.value = creds.apiKey;
       proxyUrlInput.value = creds.proxyUrl;
+      modelSelect.value = creds.model;
       apiModal.classList.add("open");
     });
 
@@ -925,6 +940,7 @@
     saveApiBtn.addEventListener("click", () => {
       localStorage.setItem("snapguide_gemini_key", apiKeyInput.value.trim());
       localStorage.setItem("snapguide_proxy_url", proxyUrlInput.value.trim());
+      localStorage.setItem("snapguide_model", modelSelect.value);
       updateConnectionBadge();
       apiModal.classList.remove("open");
       showToast("Connection settings saved locally in your browser.");
@@ -933,8 +949,10 @@
     forgetCredsBtn.addEventListener("click", () => {
       localStorage.removeItem("snapguide_gemini_key");
       localStorage.removeItem("snapguide_proxy_url");
+      localStorage.removeItem("snapguide_model");
       apiKeyInput.value = "";
       proxyUrlInput.value = DEFAULT_PROXY_URL;
+      modelSelect.value = DEFAULT_MODEL;
       updateConnectionBadge();
       showToast("Saved credentials removed from browser.");
     });
@@ -1060,7 +1078,7 @@
 
     // Generate Guide via Gemini API or Team Proxy
     generateBtn.addEventListener("click", async () => {
-      const { apiKey, proxyUrl } = getCredentials();
+      const { apiKey, proxyUrl, model } = getCredentials();
       if (!apiKey && !proxyUrl) {
         showToast("Please connect your Gemini API Key or Team Proxy first.");
         apiModal.classList.add("open");
@@ -1129,9 +1147,10 @@ Make sure there is exactly 1 step object per uploaded screenshot (${state.images
         });
       });
 
+      const activeModel = model || DEFAULT_MODEL;
       const endpoint = proxyUrl
         ? proxyUrl
-        : `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+        : `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(activeModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
       setLoading(true);
       try {
