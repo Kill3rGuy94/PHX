@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SnapGuide AI — Screenshot to Guide Generator</title>
+  <title>SnapGuide — Screenshot to Human Guide</title>
   <style>
     :root {
       --bg-app: #0f172a;
@@ -392,7 +392,7 @@
 
     .preview-toolbar {
       width: 100%;
-      max-width: 820px;
+      max-width: 780px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -412,21 +412,22 @@
       flex-wrap: wrap;
     }
 
-    /* Document Paper Sheet */
+    /* Human-Style Clean Document Paper Sheet (Looks like a real Notion / Google Doc written by a teammate) */
     .paper {
       width: 100%;
-      max-width: 820px;
+      max-width: 780px;
       background: #ffffff;
-      color: #1e293b;
-      border-radius: 14px;
-      padding: 44px 48px;
+      color: #1f2937;
+      border-radius: 12px;
+      padding: 48px 54px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-      line-height: 1.6;
+      line-height: 1.65;
+      font-size: 15.5px;
     }
 
     @media (max-width: 640px) {
       .paper {
-        padding: 24px 20px;
+        padding: 26px 20px;
       }
     }
 
@@ -447,104 +448,79 @@
       margin-bottom: 6px;
     }
 
-    /* Guide Document Typography */
+    /* Natural Human Doc Typography */
     .doc-header {
-      border-bottom: 2px solid #e2e8f0;
-      padding-bottom: 20px;
-      margin-bottom: 26px;
-    }
-
-    .doc-badge {
-      display: inline-block;
-      background: #eff6ff;
-      color: #1d4ed8;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #e5e7eb;
     }
 
     .doc-title {
-      font-size: 1.85rem;
-      font-weight: 800;
-      color: #0f172a;
+      font-size: 1.95rem;
+      font-weight: 700;
+      color: #111827;
       line-height: 1.25;
       margin-bottom: 10px;
+      letter-spacing: -0.02em;
     }
 
-    .doc-overview {
-      font-size: 0.98rem;
-      color: #475569;
+    .doc-meta-line {
+      font-size: 0.84rem;
+      color: #6b7280;
+      margin-bottom: 14px;
+    }
+
+    .doc-intro {
+      font-size: 1rem;
+      color: #374151;
     }
 
     .doc-step {
-      margin-bottom: 32px;
-      padding-bottom: 26px;
-      border-bottom: 1px solid #f1f5f9;
+      margin-bottom: 34px;
       page-break-inside: avoid;
     }
 
-    .doc-step:last-of-type {
-      border-bottom: none;
-    }
-
     .step-heading {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .step-num {
-      background: #2563eb;
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.9rem;
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .step-heading h3 {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 700;
-      color: #0f172a;
+      color: #111827;
+      margin-bottom: 8px;
     }
 
-    .step-bullets {
-      margin-left: 22px;
+    .step-body {
+      color: #374151;
+      margin-bottom: 10px;
+    }
+
+    .step-body p {
+      margin-bottom: 8px;
+    }
+
+    .step-list {
+      margin: 6px 0 12px 20px;
+      color: #374151;
+    }
+
+    .step-list li {
+      margin-bottom: 5px;
+    }
+
+    .step-note {
+      font-size: 0.92rem;
+      color: #4b5563;
+      background: #f9fafb;
+      border-left: 3px solid #9ca3af;
+      padding: 8px 12px;
       margin-bottom: 14px;
-      color: #334155;
-      font-size: 0.96rem;
-    }
-
-    .step-bullets li {
-      margin-bottom: 6px;
-    }
-
-    .step-verify {
-      background: #f0fdf4;
-      border-left: 4px solid #22c55e;
-      padding: 10px 14px;
-      border-radius: 0 8px 8px 0;
-      font-size: 0.9rem;
-      color: #166534;
-      margin-bottom: 16px;
+      border-radius: 0 6px 6px 0;
     }
 
     .step-image-wrap {
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
+      margin-top: 10px;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
       overflow: hidden;
-      background: #f8fafc;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+      background: #fafafa;
     }
 
     .step-image-wrap img {
@@ -554,35 +530,34 @@
     }
 
     .step-caption {
-      padding: 8px 12px;
-      font-size: 0.8rem;
-      color: #64748b;
-      background: #f1f5f9;
-      border-top: 1px solid #e2e8f0;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      color: #6b7280;
+      background: #f9fafb;
+      border-top: 1px solid #e5e7eb;
     }
 
-    .doc-tips {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: 10px;
-      padding: 18px 20px;
-      margin-top: 12px;
+    .doc-closing {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid #e5e7eb;
+      color: #374151;
+      font-size: 0.95rem;
       page-break-inside: avoid;
     }
 
-    .doc-tips h4 {
-      color: #92400e;
+    .doc-closing h4 {
       font-size: 1rem;
-      margin-bottom: 8px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 6px;
     }
 
-    .doc-tips ul {
+    .doc-closing ul {
       margin-left: 20px;
-      color: #78350f;
-      font-size: 0.92rem;
     }
 
-    .doc-tips li {
+    .doc-closing li {
       margin-bottom: 4px;
     }
 
@@ -716,8 +691,8 @@
     <div class="brand">
       <div class="brand-icon">SG</div>
       <div>
-        <h1>SnapGuide AI</h1>
-        <p>Turn annotated screenshots into step-by-step SOPs &amp; PDFs</p>
+        <h1>SnapGuide</h1>
+        <p>Turn screenshots into natural, human-written guides</p>
       </div>
     </div>
     <div class="header-actions">
@@ -727,7 +702,7 @@
       </button>
       <button class="btn-secondary" id="clearAllBtn" title="Clear screenshots and reset">Clear All</button>
       <button class="btn-primary" id="generateBtn">
-        <span id="genBtnText">Generate Guide</span>
+        <span id="genBtnText">Create Guide</span>
       </button>
     </div>
   </header>
@@ -742,11 +717,11 @@
 
       <div class="row-2">
         <div class="form-group">
-          <label class="section-label" for="systemName">App / System Name</label>
-          <input type="text" id="systemName" placeholder="e.g., CRM Back Office" value="CRM" />
+          <label class="section-label" for="authorName">Written By (Optional)</label>
+          <input type="text" id="authorName" placeholder="e.g., IT Support / Demetris" value="IT Team" />
         </div>
         <div class="form-group">
-          <label class="section-label" for="languageSelect">Output Language</label>
+          <label class="section-label" for="languageSelect">Language</label>
           <select id="languageSelect">
             <option value="English">English</option>
             <option value="Greek">Greek (Ελληνικά)</option>
@@ -755,29 +730,29 @@
       </div>
 
       <div class="form-group">
-        <span class="section-label">Writing Tone</span>
+        <span class="section-label">Human Writing Style</span>
         <div class="tone-grid" id="toneGrid">
-          <button type="button" class="tone-option active" data-tone="ultra-simple">
-            <span>Ultra-Simple &amp; Beginner-Proof</span>
-            <small>Zero jargon</small>
+          <button type="button" class="tone-option active" data-tone="super-easy">
+            <span>Super Simple (For Beginners)</span>
+            <small>Like helping a friend</small>
           </button>
-          <button type="button" class="tone-option" data-tone="friendly">
-            <span>Friendly Team Walkthrough</span>
-            <small>Warm &amp; clear</small>
+          <button type="button" class="tone-option" data-tone="teammate">
+            <span>Casual Teammate Note</span>
+            <small>Natural Slack/Doc vibe</small>
           </button>
-          <button type="button" class="tone-option" data-tone="professional">
-            <span>Professional IT / SOP Reference</span>
-            <small>Formal &amp; concise</small>
+          <button type="button" class="tone-option" data-tone="clean-sop">
+            <span>Clean &amp; Direct Team Guide</span>
+            <small>Short &amp; practical</small>
           </button>
         </div>
       </div>
 
       <div class="form-group">
-        <span class="section-label">Screenshots (In Step Order)</span>
+        <span class="section-label">Screenshots (In Order)</span>
         <div class="dropzone" id="dropzone">
           <div class="dropzone-icon">📸</div>
           <p>Drop screenshots here or click to browse</p>
-          <span>Supports PNG, JPG, WEBP • Draw red arrows before uploading for best results</span>
+          <span>PNG, JPG, WEBP • Draw red arrows on your screenshots first for best results</span>
           <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp" multiple hidden />
         </div>
       </div>
@@ -788,25 +763,25 @@
     <!-- Right Live Preview & Export -->
     <section class="preview-pane">
       <div class="preview-toolbar">
-        <span id="previewStatus">Upload screenshots on the left and click <strong>Generate Guide</strong>.</span>
+        <span id="previewStatus">Upload screenshots on the left and click <strong>Create Guide</strong>.</span>
         <div class="export-buttons">
-          <button class="btn-secondary" id="copyMdBtn" disabled>Copy Markdown</button>
+          <button class="btn-secondary" id="copyMdBtn" disabled>Copy Text</button>
           <button class="btn-secondary" id="downloadHtmlBtn" disabled>Download HTML</button>
-          <button class="btn-success" id="printPdfBtn" disabled>Print / Save PDF</button>
+          <button class="btn-success" id="printPdfBtn" disabled>Save as PDF</button>
         </div>
       </div>
 
       <article class="paper" id="documentPaper">
         <div class="empty-state">
-          <div class="icon">📄</div>
-          <h2>Your Visual Guide Will Appear Here</h2>
-          <p>Upload 1 or more screenshots (like Settings → User Management → Create User) and SnapGuide AI will automatically read the UI elements, arrows, and forms to write each step with your images embedded right below.</p>
+          <div class="icon">📝</div>
+          <h2>Your Guide Will Appear Here</h2>
+          <p>Drop your screenshots on the left and click <strong>Create Guide</strong>. It will write simple, natural instructions—just like a teammate walking you through it—with your screenshots placed right under each step.</p>
         </div>
       </article>
     </section>
   </main>
 
-  <!-- Hidden API Configuration Modal (Zero keys in source code) -->
+  <!-- Hidden API Configuration Modal -->
   <div class="modal-backdrop" id="apiModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -814,7 +789,7 @@
         <button type="button" class="btn-icon" id="closeApiModalBtn">✕</button>
       </div>
       <p class="modal-desc">
-        No API keys are stored in the GitHub repository. Your credentials stay strictly inside your own browser's local storage.
+        No API keys are stored in the GitHub repository. Your key stays strictly inside your own browser's local storage.
       </p>
 
       <div class="form-group">
@@ -848,17 +823,15 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // Optional: If you deploy a Cloudflare Worker proxy, paste ONLY its public URL here (never a secret API key)
     const DEFAULT_PROXY_URL = "";
     const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 
     const state = {
-      images: [], // { id, name, dataUrl, mimeType, base64, hint }
-      tone: "ultra-simple",
+      images: [],
+      tone: "super-easy",
       generatedGuide: null
     };
 
-    // DOM Elements
     const openApiModalBtn = document.getElementById("openApiModalBtn");
     const closeApiModalBtn = document.getElementById("closeApiModalBtn");
     const apiModal = document.getElementById("apiModal");
@@ -871,7 +844,7 @@
     const apiBtnLabel = document.getElementById("apiBtnLabel");
 
     const guideTitleInput = document.getElementById("guideTitle");
-    const systemNameInput = document.getElementById("systemName");
+    const authorNameInput = document.getElementById("authorName");
     const languageSelect = document.getElementById("languageSelect");
     const toneGrid = document.getElementById("toneGrid");
     const dropzone = document.getElementById("dropzone");
@@ -916,14 +889,12 @@
       }
     }
 
-    // Initialize saved credentials
     const initCreds = getCredentials();
     apiKeyInput.value = initCreds.apiKey;
     proxyUrlInput.value = initCreds.proxyUrl;
     modelSelect.value = initCreds.model;
     updateConnectionBadge();
 
-    // Modal handlers
     openApiModalBtn.addEventListener("click", () => {
       const creds = getCredentials();
       apiKeyInput.value = creds.apiKey;
@@ -943,7 +914,7 @@
       localStorage.setItem("snapguide_model", modelSelect.value);
       updateConnectionBadge();
       apiModal.classList.remove("open");
-      showToast("Connection settings saved locally in your browser.");
+      showToast("Connection settings saved locally.");
     });
 
     forgetCredsBtn.addEventListener("click", () => {
@@ -954,10 +925,9 @@
       proxyUrlInput.value = DEFAULT_PROXY_URL;
       modelSelect.value = DEFAULT_MODEL;
       updateConnectionBadge();
-      showToast("Saved credentials removed from browser.");
+      showToast("Saved credentials removed.");
     });
 
-    // Tone Selection
     toneGrid.addEventListener("click", (e) => {
       const btn = e.target.closest(".tone-option");
       if (!btn) return;
@@ -966,7 +936,6 @@
       state.tone = btn.dataset.tone;
     });
 
-    // File Upload Handling
     dropzone.addEventListener("click", () => fileInput.click());
     dropzone.addEventListener("dragover", (e) => {
       e.preventDefault();
@@ -1019,7 +988,7 @@
           <img class="thumb" src="${img.dataUrl}" alt="${escapeHtml(img.name)}" />
           <div class="image-meta">
             <div class="image-name" title="${escapeHtml(img.name)}">${escapeHtml(img.name)}</div>
-            <input type="text" placeholder="Optional hint (e.g., Click gear icon)" value="${escapeHtml(img.hint)}" data-id="${img.id}" class="hint-input" />
+            <input type="text" placeholder="Optional note (e.g., Click the gear icon)" value="${escapeHtml(img.hint)}" data-id="${img.id}" class="hint-input" />
           </div>
           <div class="image-controls">
             <button type="button" class="btn-icon move-up" data-index="${index}" ${index === 0 ? "disabled" : ""} title="Move Up">↑</button>
@@ -1065,18 +1034,17 @@
       copyMdBtn.disabled = true;
       downloadHtmlBtn.disabled = true;
       printPdfBtn.disabled = true;
-      previewStatus.innerHTML = 'Upload screenshots on the left and click <strong>Generate Guide</strong>.';
+      previewStatus.innerHTML = 'Upload screenshots on the left and click <strong>Create Guide</strong>.';
       documentPaper.innerHTML = `
         <div class="empty-state">
-          <div class="icon">📄</div>
-          <h2>Your Visual Guide Will Appear Here</h2>
-          <p>Upload 1 or more screenshots and click Generate Guide to create a ready-to-export visual SOP.</p>
+          <div class="icon">📝</div>
+          <h2>Your Guide Will Appear Here</h2>
+          <p>Drop your screenshots on the left and click <strong>Create Guide</strong>.</p>
         </div>
       `;
-      showToast("Workspace cleared.");
+      showToast("Cleared.");
     });
 
-    // Generate Guide via Gemini API or Team Proxy
     generateBtn.addEventListener("click", async () => {
       const { apiKey, proxyUrl, model } = getCredentials();
       if (!apiKey && !proxyUrl) {
@@ -1089,56 +1057,59 @@
         return;
       }
 
-      const title = guideTitleInput.value.trim() || "Step-by-Step User Guide";
-      const systemName = systemNameInput.value.trim() || "the application";
+      const title = guideTitleInput.value.trim() || "How-To Guide";
       const language = languageSelect.value;
 
       const toneInstructions = {
-        "ultra-simple": "Write in ultra-simple, beginner-proof language so even a complete non-technical user cannot get lost. Use plain words, point out exact locations (top-right, left sidebar), and explain every checkbox or field simply.",
-        "friendly": "Write in a warm, friendly, encouraging team walkthrough tone. Clear, approachable, and easy to follow.",
-        "professional": "Write in a crisp, professional IT/SOP documentation style. Concise, structured, and accurate."
+        "super-easy": `Write like a patient, everyday person sitting next to a coworker who isn't very tech-savvy. Use super plain words, short sentences, and natural everyday expressions (e.g. "Look up in the top-right corner and click the little gear icon", "Fill in the boxes—anything with a * star has to be filled in"). Never sound like a robot or a textbook.`,
+        "teammate": `Write like a helpful teammate sharing a quick internal how-to doc. Warm, natural, conversational, and easy to skim without corporate fluff.`,
+        "clean-sop": `Write like a practical, no-nonsense person documenting a workflow for the team. Clear, direct, human, and to the point.`
       };
 
       const hintsText = state.images
-        .map((img, i) => `Screenshot ${i + 1} (${img.name}): ${img.hint ? img.hint : "No extra hint provided"}`)
+        .map((img, i) => `Picture ${i + 1} (${img.name}): ${img.hint ? img.hint : "No extra note"}`)
         .join("\n");
 
-      const prompt = `You are an expert technical writer creating a visual step-by-step SOP guide.
+      const prompt = `You are a real human teammate writing a quick, helpful how-to guide from screenshots.
 Title: "${title}"
-System/App Name: "${systemName}"
-Output Language: ${language} (Write ALL output text strictly in ${language}).
-Tone Instruction: ${toneInstructions[state.tone]}
+Output Language: ${language} (Write ALL text strictly in ${language}).
+Style: ${toneInstructions[state.tone]}
 
-The user uploaded ${state.images.length} screenshots in exact chronological order. Look closely at each screenshot—especially any red arrows, highlighted buttons, sidebar menus, table columns, and form fields.
-User hints per screenshot:
+CRITICAL RULES TO SOUND 100% HUMAN (NOT AI):
+- NEVER use robotic AI phrases like "This guide walks through...", "Verification:", "Result:", "Navigate to the configuration workspace", "Ensure that...", "Upon completion...", or "Utilize".
+- Write like a real person talking naturally (e.g., "Once you're logged in, look at the top-right corner...", "You'll see a new menu pop up on the left", "And that's it—you're done!").
+- Keep sentences short, simple, and natural.
+- Look closely at each screenshot (red arrows, icons, menus, form fields) so every button name and location is accurate.
+- Only include bullet points when listing multiple form fields (like Name, Email, Role, Password); otherwise write short, natural sentences.
+
+User notes per picture:
 ${hintsText}
 
-Return ONLY valid JSON (no markdown code fences) matching this exact structure:
+Return ONLY valid JSON (no markdown fences) matching this structure:
 {
   "title": "${title}",
-  "overview": "A short 2-sentence introduction explaining what this guide achieves and what the user needs before starting.",
+  "intro": "1 or 2 short, friendly sentences explaining what we're doing here.",
   "steps": [
     {
       "stepNumber": 1,
-      "stepTitle": "Clear action title for this screenshot",
-      "instructions": [
-        "Specific click or input instruction 1",
-        "Specific click or input instruction 2"
+      "stepTitle": "Short, natural step heading (e.g. Open Settings)",
+      "paragraph": "Natural, human explanation of what to click or do in this screenshot.",
+      "fieldBullets": [
+        "Optional list ONLY if this screenshot is a form with multiple boxes to fill in (leave empty [] for simple click steps)"
       ],
-      "verification": "What the user should see on screen after completing this step",
-      "imageCaption": "Short caption describing what is highlighted in Screenshot 1"
+      "quickCheck": "Optional casual reassurance of what happens next (e.g. 'This opens the Back Office menu on the left.')",
+      "caption": "Short, plain caption under the image (e.g. 'Click the gear icon in the top-right corner')"
     }
   ],
-  "quickTips": [
-    "Helpful troubleshooting tip 1",
-    "Helpful troubleshooting tip 2"
+  "closingTips": [
+    "1 or 2 practical human tips if someone gets stuck (e.g. 'If the Save button doesn't work, double-check that both passwords match.')"
   ]
 }
-Make sure there is exactly 1 step object per uploaded screenshot (${state.images.length} steps total), matching Screenshot 1 to Step 1, Screenshot 2 to Step 2, and so on.`;
+Create exactly 1 step per uploaded screenshot (${state.images.length} steps total).`;
 
       const parts = [{ text: prompt }];
       state.images.forEach((img, i) => {
-        parts.push({ text: `--- Screenshot ${i + 1} ---` });
+        parts.push({ text: `--- Picture ${i + 1} ---` });
         parts.push({
           inline_data: {
             mime_type: img.mimeType,
@@ -1160,7 +1131,7 @@ Make sure there is exactly 1 step object per uploaded screenshot (${state.images
           body: JSON.stringify({
             contents: [{ parts }],
             generationConfig: {
-              temperature: 0.3,
+              temperature: 0.45,
               responseMimeType: "application/json"
             }
           })
@@ -1180,8 +1151,8 @@ Make sure there is exactly 1 step object per uploaded screenshot (${state.images
         copyMdBtn.disabled = false;
         downloadHtmlBtn.disabled = false;
         printPdfBtn.disabled = false;
-        previewStatus.textContent = `Generated ${parsed.steps.length} steps with embedded screenshots.`;
-        showToast("Guide generated successfully!");
+        previewStatus.textContent = `Ready! ${parsed.steps.length} steps created.`;
+        showToast("Human-style guide created!");
       } catch (err) {
         console.error(err);
         showToast("Error: " + err.message);
@@ -1193,35 +1164,48 @@ Make sure there is exactly 1 step object per uploaded screenshot (${state.images
     function setLoading(isLoading) {
       generateBtn.disabled = isLoading;
       if (isLoading) {
-        genBtnText.innerHTML = '<span class="spinner"></span> Analyzing Screenshots...';
+        genBtnText.innerHTML = '<span class="spinner"></span> Writing Guide...';
       } else {
-        genBtnText.textContent = "Generate Guide";
+        genBtnText.textContent = "Create Guide";
       }
     }
 
     function renderGuide(guide) {
+      const author = authorNameInput.value.trim();
+      const today = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+      const metaLine = author
+        ? `<div class="doc-meta-line">By ${escapeHtml(author)} • Updated ${today}</div>`
+        : `<div class="doc-meta-line">Updated ${today}</div>`;
+
       const stepsHtml = guide.steps
         .map((step, idx) => {
           const img = state.images[idx];
-          const bullets = (step.instructions || [])
-            .map((line) => `<li>${formatBold(escapeHtml(line))}</li>`)
-            .join("");
+          const num = step.stepNumber || idx + 1;
+
+          const bulletsHtml =
+            step.fieldBullets && step.fieldBullets.length
+              ? `<ul class="step-list">${step.fieldBullets.map((b) => `<li>${formatBold(escapeHtml(b))}</li>`).join("")}</ul>`
+              : "";
+
+          const checkHtml = step.quickCheck
+            ? `<div class="step-note">${formatBold(escapeHtml(step.quickCheck))}</div>`
+            : "";
 
           const imageBlock = img
             ? `<div class="step-image-wrap">
-                 <img src="${img.dataUrl}" alt="Step ${step.stepNumber}" />
-                 <div class="step-caption">📸 ${escapeHtml(step.imageCaption || `Screenshot ${idx + 1}`)}</div>
+                 <img src="${img.dataUrl}" alt="Step ${num}" />
+                 ${step.caption ? `<div class="step-caption">${escapeHtml(step.caption)}</div>` : ""}
                </div>`
             : "";
 
           return `
             <section class="doc-step">
-              <div class="step-heading">
-                <span class="step-num">${step.stepNumber || idx + 1}</span>
-                <h3>${escapeHtml(step.stepTitle)}</h3>
+              <h2 class="step-heading">Step ${num}: ${escapeHtml(step.stepTitle)}</h2>
+              <div class="step-body">
+                <p>${formatBold(escapeHtml(step.paragraph || ""))}</p>
+                ${bulletsHtml}
               </div>
-              <ul class="step-bullets">${bullets}</ul>
-              ${step.verification ? `<div class="step-verify"><strong>✓ Check your screen:</strong> ${escapeHtml(step.verification)}</div>` : ""}
+              ${checkHtml}
               ${imageBlock}
             </section>
           `;
@@ -1229,30 +1213,28 @@ Make sure there is exactly 1 step object per uploaded screenshot (${state.images
         .join("");
 
       const tipsHtml =
-        guide.quickTips && guide.quickTips.length
-          ? `<aside class="doc-tips">
-               <h4>💡 Quick Tips &amp; Troubleshooting</h4>
-               <ul>${guide.quickTips.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul>
-             </aside>`
+        guide.closingTips && guide.closingTips.length
+          ? `<div class="doc-closing">
+               <h4>Good to know</h4>
+               <ul>${guide.closingTips.map((t) => `<li>${formatBold(escapeHtml(t))}</li>`).join("")}</ul>
+             </div>`
           : "";
 
       documentPaper.innerHTML = `
         <div class="doc-header">
-          <span class="doc-badge">${escapeHtml(systemNameInput.value.trim() || "SOP Guide")}</span>
           <h1 class="doc-title">${escapeHtml(guide.title)}</h1>
-          <p class="doc-overview">${escapeHtml(guide.overview)}</p>
+          ${metaLine}
+          <p class="doc-intro">${formatBold(escapeHtml(guide.intro || ""))}</p>
         </div>
         ${stepsHtml}
         ${tipsHtml}
       `;
     }
 
-    // Export: Print / Save as PDF
     printPdfBtn.addEventListener("click", () => {
       window.print();
     });
 
-    // Export: Standalone HTML with embedded Base64 images
     downloadHtmlBtn.addEventListener("click", () => {
       if (!state.generatedGuide) return;
       const slug = (state.generatedGuide.title || "guide")
@@ -1266,25 +1248,24 @@ Make sure there is exactly 1 step object per uploaded screenshot (${state.images
 <meta charset="UTF-8">
 <title>${escapeHtml(state.generatedGuide.title)}</title>
 <style>
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f1f5f9; color: #1e293b; padding: 32px 16px; line-height: 1.6; }
-  .paper { max-width: 820px; margin: 0 auto; background: #fff; padding: 44px 48px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
-  .doc-header { border-bottom: 2px solid #e2e8f0; padding-bottom: 20px; margin-bottom: 26px; }
-  .doc-badge { display: inline-block; background: #eff6ff; color: #1d4ed8; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; text-transform: uppercase; }
-  .doc-title { font-size: 28px; font-weight: 800; color: #0f172a; margin: 0 0 10px; }
-  .doc-overview { color: #475569; margin: 0; }
-  .doc-step { margin-bottom: 32px; padding-bottom: 26px; border-bottom: 1px solid #f1f5f9; page-break-inside: avoid; }
-  .step-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-  .step-num { background: #2563eb; color: #fff; font-weight: 800; width: 30px; height: 30px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; }
-  .step-heading h3 { font-size: 19px; margin: 0; color: #0f172a; }
-  .step-bullets { margin: 0 0 14px 22px; }
-  .step-bullets li { margin-bottom: 6px; }
-  .step-verify { background: #f0fdf4; border-left: 4px solid #22c55e; padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 14px; color: #166534; margin-bottom: 16px; }
-  .step-image-wrap { border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f3f4f6; color: #1f2937; padding: 32px 16px; line-height: 1.65; font-size: 15.5px; }
+  .paper { max-width: 780px; margin: 0 auto; background: #fff; padding: 48px 54px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+  .doc-header { margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid #e5e7eb; }
+  .doc-title { font-size: 30px; font-weight: 700; color: #111827; margin: 0 0 8px; }
+  .doc-meta-line { font-size: 13px; color: #6b7280; margin-bottom: 14px; }
+  .doc-intro { color: #374151; margin: 0; }
+  .doc-step { margin-bottom: 34px; page-break-inside: avoid; }
+  .step-heading { font-size: 19px; font-weight: 700; color: #111827; margin: 0 0 8px; }
+  .step-body p { margin: 0 0 8px; }
+  .step-list { margin: 6px 0 12px 20px; }
+  .step-list li { margin-bottom: 5px; }
+  .step-note { font-size: 14px; color: #4b5563; background: #f9fafb; border-left: 3px solid #9ca3af; padding: 8px 12px; margin-bottom: 14px; border-radius: 0 6px 6px 0; }
+  .step-image-wrap { margin-top: 10px; border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden; }
   .step-image-wrap img { width: 100%; display: block; }
-  .step-caption { padding: 8px 12px; font-size: 13px; color: #64748b; background: #f8fafc; border-top: 1px solid #e2e8f0; }
-  .doc-tips { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 18px 20px; }
-  .doc-tips h4 { margin: 0 0 8px; color: #92400e; }
-  .doc-tips ul { margin: 0 0 0 20px; color: #78350f; }
+  .step-caption { padding: 7px 12px; font-size: 13px; color: #6b7280; background: #f9fafb; border-top: 1px solid #e5e7eb; }
+  .doc-closing { margin-top: 24px; padding-top: 18px; border-top: 1px solid #e5e7eb; font-size: 14.5px; }
+  .doc-closing h4 { margin: 0 0 6px; color: #111827; }
+  .doc-closing ul { margin: 0 0 0 20px; }
   @media print { body { background: #fff; padding: 0; } .paper { box-shadow: none; padding: 0; } }
 </style>
 </head>
@@ -1297,48 +1278,46 @@ Make sure there is exactly 1 step object per uploaded screenshot (${state.images
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `${slug || "snapguide"}.html`;
+      a.download = `${slug || "guide"}.html`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast("Standalone HTML downloaded!");
+      showToast("HTML file downloaded!");
     });
 
-    // Export: Copy Markdown
     copyMdBtn.addEventListener("click", async () => {
       if (!state.generatedGuide) return;
       const g = state.generatedGuide;
       let md = `# ${g.title}
 
-${g.overview}
-
----
+${g.intro}
 
 `;
       g.steps.forEach((s, i) => {
-        md += `## Step ${s.stepNumber || i + 1}: ${s.stepTitle}
-`;
-        (s.instructions || []).forEach((line) => {
-          md += `- ${line}
-`;
-        });
-        if (s.verification) md += `
-> **Check your screen:** ${s.verification}
-`;
-        md += `
-*[Insert Screenshot ${i + 1}: ${s.imageCaption || ""}]*
+        md += `### Step ${s.stepNumber || i + 1}: ${s.stepTitle}
+${s.paragraph}
 
----
+`;
+        if (s.fieldBullets && s.fieldBullets.length) {
+          s.fieldBullets.forEach((b) => (md += `- ${b}
+`));
+          md += `
+`;
+        }
+        if (s.quickCheck) md += `> ${s.quickCheck}
+
+`;
+        md += `*[Picture ${i + 1}${s.caption ? `: ${s.caption}` : ""}]*
 
 `;
       });
-      if (g.quickTips && g.quickTips.length) {
-        md += `## Quick Tips & Troubleshooting
+      if (g.closingTips && g.closingTips.length) {
+        md += `### Good to know
 `;
-        g.quickTips.forEach((t) => (md += `- ${t}
+        g.closingTips.forEach((t) => (md += `- ${t}
 `));
       }
       await navigator.clipboard.writeText(md);
-      showToast("Markdown copied to clipboard!");
+      showToast("Guide text copied to clipboard!");
     });
 
     function escapeHtml(str) {
